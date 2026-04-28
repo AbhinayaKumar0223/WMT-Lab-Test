@@ -14,11 +14,16 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     onSubmit({
       ...formData,
       price: Number(formData.price),
@@ -30,13 +35,28 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       <h2>{submitText}</h2>
 
       <label>Item Name</label>
-      <input name="name" value={formData.name} onChange={handleChange} required />
+      <input
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
+        required
+      />
 
-      <label>model Number</label>
-      <input name="modelName" value={formData.modelNumber} onChange={handleChange} required />
+      <label>Model Number</label>
+      <input
+        name="modelNumber"
+        value={formData.modelNumber}
+        onChange={handleChange}
+        required
+      />
 
       <label>Category</label>
-      <input name="category" value={formData.category} onChange={handleChange} required />
+      <input
+        name="category"
+        value={formData.category}
+        onChange={handleChange}
+        required
+      />
 
       <label>Price</label>
       <input
@@ -57,9 +77,15 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       />
 
       <label>Image URL</label>
-      <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
+      <input
+        name="imageUrl"
+        value={formData.imageUrl}
+        onChange={handleChange}
+      />
 
-      <button className="btn primary" type="submit">{submitText}</button>
+      <button className="btn primary" type="submit">
+        {submitText}
+      </button>
     </form>
   );
 }
