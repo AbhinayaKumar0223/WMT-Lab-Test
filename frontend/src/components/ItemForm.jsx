@@ -33,7 +33,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       <input name="name" value={formData.name} onChange={handleChange} required />
 
       <label>model Number</label>
-      <input name="model" value={formData.modelNumber} onChange={handleChange} required />
+      <input name="modelName" value={formData.modelNumber} onChange={handleChange} required />
 
       <label>Category</label>
       <input name="category" value={formData.category} onChange={handleChange} required />
